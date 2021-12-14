@@ -29,13 +29,10 @@ Customer (
 	phone,
 	email,
 	address NOT NULL REFERENCES Address(id),
-
 	NIP,
 	REGON,
 	company_name,
-
 	PESEL,
-
 	customer_kind NOT NULL CHECK IN ('I', 'B')
 );
 
