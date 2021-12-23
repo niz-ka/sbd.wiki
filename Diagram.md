@@ -1,0 +1,1 @@
+![Diagram](https://github.com/niz-ka/sbd/blob/schema/schemat/encje/Logical.png)
