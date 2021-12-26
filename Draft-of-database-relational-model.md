@@ -33,7 +33,7 @@ Customer (
 	REGON,
 	company_name,
 	PESEL,
-	customer_kind NOT NULL CHECK IN ('I', 'B')
+	customer_kind NOT NULL CHECK IN ('indywidualny', 'biznesowy')
 );
 
 Transfer (
