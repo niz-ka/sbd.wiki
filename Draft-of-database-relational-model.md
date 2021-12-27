@@ -78,7 +78,7 @@ Address (
 	postal_code NOT NULL
 );
 
-Request (
+CustomerRequest (
 	id PRIMARY KEY,
 	submission_date NOT NULL,
 	comment,
