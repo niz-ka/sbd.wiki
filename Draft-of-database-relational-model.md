@@ -82,7 +82,7 @@ CustomerRequest (
 	id PRIMARY KEY,
 	request_date NOT NULL,
 	comment,
-	applicant NOT NULL REFERENCES Customer(id),
-	type NOT NULL REFERENCES RequestType(id),
-	status NOT NULL REFERENCES RequestStatus(id)
+	customer_id NOT NULL REFERENCES Customer(id),
+	request_type_id NOT NULL REFERENCES RequestType(id),
+	request_status_id NOT NULL REFERENCES RequestStatus(id)
 );
