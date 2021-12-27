@@ -80,7 +80,7 @@ Address (
 
 CustomerRequest (
 	id PRIMARY KEY,
-	submission_date NOT NULL,
+	request_date NOT NULL,
 	comment,
 	applicant NOT NULL REFERENCES Customer(id),
 	type NOT NULL REFERENCES RequestType(id),
