@@ -23,8 +23,8 @@ Drugie to procedura wyzwalana usuwająca odpowiedni rekord z relacji `Address` z
           DELETE FROM Address WHERE id = OLD.address_id;
       END;
 
-## Rachunek (Accout)
-Założono, że saldo przy dodawaniu nowego rachunku wynosi 0.
+## Rachunek (Account)
+Założono, że saldo przy dodawaniu nowego rachunku wynosi 0. Ponadto kolumna współwłaściciel może być null (jako jedyny klucz obcy w całym schemacie!)
 
 # Funkcja
 Definicję funkcji można znaleźć w migracji `create_accounts_table` oraz użyć na podstronie `Rachunki`. 
