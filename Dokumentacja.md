@@ -10,7 +10,8 @@
 Relacja ta nie posiada własnego widoku ani kontrolera. Rekordy są dodawane oraz edytowane w kontrolerze `CustomerController`, w jednej transakcji z dodawaniem oraz modyfikowaniem danych w relacji `Customer`. Rekordy są usuwane automatycznie przy usuwaniu rekordu z relacji `Customer` poprzez procedurę wyzwalaną (patrz relacja `Customer` w tym opisie bądź bezpośrednio w kodzie - migracja `create_customers_table`).
 
 ## Klient (Customer)
-Warto zwrócić uwagę na migrację tej relacji: `create_customers_table`. Znajdują się tam dwa dodatkowe polecenia. Pierwsze nakłada ograniczenie na typ klienta.
+Założono, że nie można modyfikować typu (indywidualny/biznesowy) już utworzonego klienta.
+Warto też zwrócić uwagę na migrację tej relacji: `create_customers_table`. Znajdują się tam dwa dodatkowe polecenia. Pierwsze nakłada ograniczenie na typ klienta.
 
     ALTER TABLE Customer ADD CONSTRAINT chk_customer_kind CHECK (customer_kind IN ('indywidualny','biznesowy') );
 Drugie to procedura wyzwalana usuwająca odpowiedni rekord z relacji `Address` zawierający adres usuwanego klienta.
@@ -22,7 +23,10 @@ Drugie to procedura wyzwalana usuwająca odpowiedni rekord z relacji `Address` z
           DELETE FROM Address WHERE id = OLD.address_id;
       END;
 
-## Funkcja
+## Rachunek (Accout)
+Założono, że saldo przy dodawaniu nowego rachunku wynosi 0.
+
+# Funkcja
 Definicję funkcji można znaleźć w migracji `create_accounts_table` oraz użyć na podstronie `Rachunki`. 
 
     DROP FUNCTION IF EXISTS account_report;
@@ -36,7 +40,7 @@ Definicję funkcji można znaleźć w migracji `create_accounts_table` oraz uży
     END;
 Funkcja zwraca sumę sald wszystkich rachunków w banku. Jej wywołanie następuje z wykorzystaniem Fetch API (JSON Request-Response), a więc nie wymaga przeładowania strony.
 
-## Procedura
+# Procedura
 Definicję procedury można znaleźć w migracji `create_transfers_table` oraz użyć na podstronie `Przelewy`.
 
     DROP PROCEDURE IF EXISTS transfer_report;
